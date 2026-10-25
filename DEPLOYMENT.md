@@ -1,6 +1,6 @@
 # Deployment: Vercel и Render
 
-Эта инструкция описывает настройки четырёх отдельных репозиториев. Витрина `frontend-pet-projects` сама не разворачивает приложения. Backend магазина и админ-панели на Render ещё требует настройки и проверки; публикация исходников не подтверждает успешный deployment.
+Эта инструкция описывает настройки четырёх отдельных репозиториев. Витрина `frontend-pet-projects` сама не разворачивает приложения. Существующие backend магазина и админ-панели работают на Render. Проверяйте фактический SHA и health после каждого изменения: публикация исходников сама по себе не подтверждает успешный deployment.
 
 ## Frontend на Vercel
 
@@ -13,9 +13,9 @@
 | `dashboard-admin` | Vite / `dist` + API gateway | `npm ci` | `npm run build` |
 | `habit-tracker` | Vite / `dist` | `npm ci` | `npm run build` |
 
-Блог и трекер не требуют отдельного сервера. У магазина и админ-панели Vercel function `api/[...path].js` передаёт REST в Render: браузер обращается к `/api` собственного frontend-домена. SPA fallback в конфигурациях магазина, админ-панели и трекера позволяет открывать вложенные ссылки напрямую.
+Блог и трекер не требуют отдельного сервера. У магазина и админ-панели Vercel function `api/proxy.js` передаёт REST в Render: браузер обращается к `/api` собственного frontend-домена. SPA fallback в конфигурациях магазина, админ-панели и трекера позволяет открывать вложенные ссылки напрямую.
 
-Для публичного портфолио используйте production alias и проверьте Deployment Protection: посетитель без входа в Vercel должен видеть приложение. Адрес админ-панели — [dashboard-admin-six-pi.vercel.app](https://dashboard-admin-six-pi.vercel.app); frontend-страница доступна без входа в Vercel; работа backend пока требует итоговой проверки.
+Для публичного портфолио используйте production alias и проверьте Deployment Protection: посетитель без входа в Vercel должен видеть приложение. Адрес админ-панели — [dashboard-admin-six-pi.vercel.app](https://dashboard-admin-six-pi.vercel.app); frontend доступен без входа в Vercel, API подключён через first-party gateway.
 
 ## Переменные Vercel
 
@@ -26,11 +26,12 @@
 | Магазин | `API_ORIGIN` | HTTPS-origin работающего Render API, без `/api` и завершающего `/` |
 | Магазин | `GATEWAY_ORIGIN` | Canonical frontend-origin при смене публичного домена; согласуйте с `CORS_ORIGIN` backend |
 | Админ-панель | `API_ORIGIN` | HTTPS-origin Render API, без `/api` |
+| Админ-панель | `GATEWAY_ORIGIN` | Canonical frontend-origin, согласованный с ALLOWED_ORIGINS backend |
 | Админ-панель | `VITE_WS_URL` | Публичный WSS URL того же Render-сервиса с путём `/ws` |
 | Блог | `NEXT_PUBLIC_SITE_URL` | Production origin для canonical, OG и sitemap; текущий default — `https://blog-seo-swart.vercel.app` |
 | Трекер | — | Обязательных переменных нет |
 
-`API_ORIGIN` используется серверным gateway. В production не задавайте прямой внешний API в старые `VITE_API_URL` магазина или `VITE_API_BASE` админ-панели: браузер должен использовать `/api` через Vercel. У админ-панели WS идёт прямо на Render с одноразовым ticket, поэтому `VITE_WS_URL` остаётся необходимой build-переменной. Для preview блога оставляйте canonical origin публичного production-сайта.
+`API_ORIGIN` используется серверным gateway. В production не задавайте прямой внешний API в старые `VITE_API_URL` магазина или `VITE_API_BASE` админ-панели: браузер всегда использует `/api` через Vercel; устаревшие прямые API-переменные игнорируются кодом. У админ-панели WS идёт прямо на Render с одноразовым ticket, поэтому `VITE_WS_URL` остаётся необходимой build-переменной. Для preview блога оставляйте canonical origin публичного production-сайта.
 
 ## Backend на Render
 

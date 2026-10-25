@@ -11,10 +11,10 @@
 | --- | --- | --- |
 | Интернет-магазин | [ecommerce-shop](https://github.com/betrayalove/ecommerce-shop) | [Vercel](https://ecommerce-shop-seven-phi.vercel.app) |
 | SEO-блог | [blog-seo](https://github.com/betrayalove/blog-seo) | [Vercel](https://blog-seo-swart.vercel.app) |
-| Админ-панель | [dashboard-admin](https://github.com/betrayalove/dashboard-admin) | [Vercel production alias](https://dashboard-admin-six-pi.vercel.app) — frontend доступен, backend требует проверки |
+| Админ-панель | [dashboard-admin](https://github.com/betrayalove/dashboard-admin) | [Vercel production alias](https://dashboard-admin-six-pi.vercel.app) |
 | Трекер привычек | [habit-tracker](https://github.com/betrayalove/habit-tracker) | [Vercel](https://habit-tracker-delta-black.vercel.app) |
 
-**Состояние deployment:** код исправлений и CI не означают готовность публичного API. Магазину и админ-панели нужны работающие backend на Render и переменные Vercel; проверка и настройка этих сервисов ещё не завершены. Блог и трекер отдельного backend не требуют. Значки CI показывают фактическое состояние проверок каждой main, а не доступность демо. Настройки и проверка публикации описаны в [DEPLOYMENT.md](DEPLOYMENT.md).
+**Deployment:** все четыре frontend опубликованы на Vercel, backend магазина и админ-панели — на Render. Node.js24, first-party cookie gateway и переменные окружения настроены. Значки CI показывают фактическое состояние проверок каждой main; рабочие сценарии опубликованных демо проверяются отдельно. Блог и трекер отдельного backend не требуют. Настройки публикации описаны в [DEPLOYMENT.md](DEPLOYMENT.md).
 
 ## Интернет-магазин
 
